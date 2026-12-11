@@ -62,6 +62,7 @@ locals {
     "ruby3.2"    = "Datadog-Ruby3-2"
     "ruby3.3"    = "Datadog-Ruby3-3"
     "ruby3.4"    = "Datadog-Ruby3-4"
+    "ruby4.0"    = "Datadog-Ruby4-0"
   }
 }
 
@@ -96,18 +97,18 @@ locals {
         AWS_LWA_LAMBDA_RUNTIME_API_PROXY = "127.0.0.1:9002"
       } : {}
     )
-    runtime = var.lwa_instrumentation ? {} : lookup(local.runtime_base_environment_variable_map, local.runtime_base, {})
+    runtime = var.lwa_instrumentation || !var.datadog_tracing_layer_enabled ? {} : lookup(local.runtime_base_environment_variable_map, local.runtime_base, {})
   }
 
-  handler = var.lwa_instrumentation ? var.handler : lookup(local.runtime_base_handler_map, local.runtime_base, var.handler)
+  handler = var.lwa_instrumentation || !var.datadog_tracing_layer_enabled ? var.handler : lookup(local.runtime_base_handler_map, local.runtime_base, var.handler)
 
   layers = {
     extension = [local.datadog_extension_layer_arn]
-    lambda    = local.datadog_lambda_layer_runtime == "" ? [] : [local.datadog_lambda_layer_arn]
+    lambda    = !var.datadog_tracing_layer_enabled || local.datadog_lambda_layer_runtime == "" ? [] : [local.datadog_lambda_layer_arn]
   }
 
   tags = {
-    dd_sls_terraform_module = "4.6.0"
+    dd_sls_terraform_module = "4.9.0"
   }
 }
 
@@ -140,6 +141,7 @@ check "runtime_support" {
         "ruby3.2",
         "ruby3.3",
         "ruby3.4",
+        "ruby4.0",
       ],
     var.runtime)
     error_message = "${var.runtime} Lambda runtime is not supported by the lambda-datadog Terraform module"

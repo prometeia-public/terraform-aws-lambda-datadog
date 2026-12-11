@@ -5,43 +5,49 @@
 variable "datadog_extension_layer_version" {
   description = "Version for the Datadog Extension Layer"
   type        = number
-  default     = 96
+  default     = 99
 }
 
 variable "datadog_dotnet_layer_version" {
   description = "Version for the Datadog .NET Layer"
   type        = number
-  default     = 23
+  default     = 25
 }
 
 variable "datadog_java_layer_version" {
   description = "Version for the Datadog Java Layer"
   type        = number
-  default     = 26
+  default     = 27
 }
 
 variable "datadog_node_layer_version" {
   description = "Version for the Datadog Node Layer"
   type        = number
-  default     = 137
+  default     = 142
 }
 
 variable "datadog_python_layer_version" {
   description = "Version for the Datadog Python Layer"
   type        = number
-  default     = 124
+  default     = 127
 }
 
 variable "datadog_ruby_layer_version" {
   description = "Version for the Datadog Ruby Layer"
   type        = number
-  default     = 27
+  default     = 28
 }
 
 variable "fips" {
   description = "Enable FIPS mode for Datadog Lambda extension"
   type        = bool
   default     = false
+}
+
+variable "datadog_tracing_layer_enabled" {
+  description = "Attach the Datadog runtime tracing layer (e.g. dd-trace-java) and apply the Datadog wrapper/handler override. Set to false when tracing is done with OpenTelemetry and only the Datadog Extension layer is needed."
+  type        = bool
+  default     = true
 }
 
 variable "lwa_instrumentation" {
