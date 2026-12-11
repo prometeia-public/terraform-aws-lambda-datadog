@@ -271,7 +271,10 @@ resource "aws_lambda_function" "this" {
       source_code_hash,
       filename,
       layers[2],
-      environment[0].variables["DD_VERSION"]
+      environment[0].variables["DD_VERSION"],
+      # Versions are published by Jenkins, not Terraform (AWS-19902): publish is applied
+      # only on create (bootstrap alias :current), never on existing functions
+      publish
     ]
   }
 }
